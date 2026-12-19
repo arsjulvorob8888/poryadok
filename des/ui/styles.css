@@ -304,3 +304,69 @@ aside nav .bg-gold,.mobile-nav .bg-gold {background:linear-gradient(125deg,#f8df
 .folio-bar div{height:100%;background:#e8bf80}
 .folio-question:before{content:'✧';margin-right:14px;color:#e7bf80}
 @media(max-width:960px){.folio nav{grid-template-columns:repeat(2,1fr)}.folio-map>div{flex-wrap:wrap}.folio nav button{padding:10px;font-size:13px}}
+.z-book .sky-title{min-height:315px;padding:40px 5%;background-position:center 44%;margin:0}
+.sky-title .z-verse{font:italic 21px/1.48 Georgia,serif;color:#f7ecdc;margin:0 0 23px}
+.sky-title .z-small{color:#e5c089;font:11px system-ui;letter-spacing:.18em;text-transform:uppercase}
+.sky-links{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:#efd4a6}
+.sky-links button:hover{text-decoration:underline}
+.manuscript{display:grid;grid-template-columns:228px minmax(0,1fr);background:#0e1928;align-items:start;margin-top:0;scroll-margin-top:0}
+.manuscript nav{position:sticky;top:10px;display:flex;flex-direction:column;border:0;background:none;gap:0;padding:34px 0 25px}
+.manuscript nav strong{padding:0 22px 21px;color:#f3dbad;font:24px Georgia,serif}
+.manuscript nav button,.manuscript nav button:hover{border:0;box-shadow:none;border-radius:0;background:transparent;font-size:14px;padding:14px 18px;color:#ccd7e5;gap:13px;border-left:3px solid transparent}
+.manuscript nav button:hover{color:white;background:#182538}
+.manuscript nav button[aria-current]{background:#183543;color:#fff2ce;border-left-color:#e9bf7a}
+.manuscript nav span{font:italic 15px Georgia,serif;color:#d5b984}
+.index-bottom{margin:24px 18px 0;border-top:1px solid #ffffff24;padding-top:14px}
+.manuscript nav .index-bottom button{font:13px system-ui;padding:8px 0;color:#afbdc6}
+.manuscript .folio-paper{background:#faf9f4;color:#1d3648;min-height:820px;border:0;padding:clamp(24px,4vw,62px);padding-top:24px;--tone:#006e66;--amber:#135d59}
+.manuscript .folio-paper h2{font:600 clamp(27px,2.6vw,41px)/1.16 Georgia,serif;color:#122e49;letter-spacing:-.02em;max-width:36ch;margin:24px 0 22px}
+.manuscript .folio-paper h3{color:var(--tone);font:600 23px/1.35 Georgia,serif}
+.manuscript .folio-paper p,.aims li{font:17px/1.73 system-ui;color:#263d50;max-width:75ch}
+.manuscript .folio-paper blockquote{background:none;border-left:2px solid #c09b61;font:italic 21px/1.55 Georgia,serif;color:#1e4857;margin:24px 0 32px;padding:2px 0 2px 22px}
+.manuscript .folio-tools,.manuscript .folio-cap,.rubric{font:600 11px/1.5 system-ui;letter-spacing:.17em;color:#24756e;text-transform:uppercase}
+.manuscript .folio-tools{border-bottom:1px solid #cbd7d3;padding:0 0 18px}
+.manuscript .folio-paper .folio-btn,.manuscript td button{border:1px solid #849f9b;color:#12675d;background:none}
+.manuscript .folio-paper button:hover{color:white;background:#11695f}
+.manuscript .folio-paper footer{border-color:#cad5d5}
+.manuscript .folio-paper footer button{padding:8px;border-radius:5px}
+.manuscript .folio-paper :is(td,th){padding:14px;color:#20394b;border-color:#d8e2df}
+.manuscript .folio-paper th{background:#173454;color:white}
+.manuscript .folio-paper tbody tr:nth-child(odd){background:#e6f1ef}
+.manuscript .folio-paper tbody tr:nth-child(even){background:#eff2f6}
+.manuscript .folio-paper td:first-child{font-weight:600;color:#173454}
+.manuscript .folio-paper .folio-bar{background:#ccd9db}
+.manuscript .folio-paper .folio-bar div{background:#087d72}
+.manuscript .folio-input{background:#fff;color:#173454;border-color:#92afad;font:16px/1.6 system-ui;font-style:normal;letter-spacing:normal;text-transform:none}
+.manuscript .folio-question:before{color:#00766c}
+.aims{counter-reset:goal}
+.aims li{counter-increment:goal;position:relative;padding:14px 0 14px 44px;border-bottom:1px solid #cddad6}
+.aims li:before{content:counter(goal,decimal-leading-zero);position:absolute;left:0;color:#00766c;font:italic 22px Georgia,serif}
+.star-field{background:radial-gradient(ellipse at 50% 35%,#183c50,transparent 65%),radial-gradient(#b8cdcf60 .6px,transparent 1px) 4px 8px/51px 47px,#091829;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;position:relative;gap:31px 12px;padding:30px 18px;border-radius:8px 8px 0 0;isolation:isolate;overflow:hidden}
+.star-field:before,.star-field:after{content:'';position:absolute;border:1px solid #a4d2dc20;inset:11% 2%;border-radius:50%;transform:rotate(-28deg);z-index:-1}
+.star-field:after{inset:3% 14%;transform:rotate(36deg)}
+.star-field svg{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.star-field button{font:500 15px/1.35 system-ui;color:#eff7fa;border:1px solid #4b6e7d;background:#112a3d;border-radius:24px;padding:11px;min-height:50px;overflow-wrap:anywhere}
+.star-field button[data-path=true]{border-color:#d2b682;color:#ffeac3}
+.star-field button[aria-pressed=true]{color:white;background:#006e66;box-shadow:0 0 24px #35cbad38}
+.star-field button:last-child{font:19px Georgia,serif}
+.star-detail,.weekly{padding:24px;background:#e2eeeb}
+.manuscript .star-detail h3,.manuscript .weekly h3{margin-top:8px}
+.star-detail label,.weekly label{display:block;margin:14px 0}
+.star-detail input{margin-right:10px;vertical-align:middle}
+.star-detail a{font-size:14px;color:#14635d;margin-left:8px}
+.weekly button{padding:4px 12px}
+.weekly textarea{margin-top:7px}
+.manuscript .folio-map span{background:transparent;color:#1c3751}
+.manuscript .folio-map span:has(textarea){flex:1}
+.manuscript .folio-paper [role=dialog] p{color:#dce3f2}
+.manuscript .folio-paper [role=dialog] h2{font-size:23px;color:#eec88d}
+.manuscript .folio-paper [role=dialog] .folio-btn{color:#eec88d}
+.manuscript .folio-paper [role=status]{color:#00766c}
+@media(max-width:1060px){.manuscript{display:block}.manuscript nav{position:static;display:grid;grid-template-columns:repeat(4,1fr);padding:4px 0}.manuscript nav strong{display:none}.manuscript nav button{padding:11px 6px;font-size:13px;gap:6px}.index-bottom{grid-column:1/-1;margin:0;display:flex;gap:16px;padding:0 14px}.manuscript .folio-paper{padding:24px}}
+@media(max-width:760px){.manuscript nav{grid-template-columns:repeat(2,1fr)}.star-field{padding:19px 7px;gap:26px 5px}.star-field button{padding:9px 3px;font-size:12px;border-radius:12px}.z-book .sky-title{background-position:center bottom;padding:24px 16px 170px}.sky-title .z-verse{max-width:100%}.manuscript .folio-paper{padding:16px}}
+.manuscript .folio-tools button{letter-spacing:normal;text-transform:none;font-size:14px}
+.manuscript .folio-tools button:not(.folio-btn){padding:7px}
+.manuscript .folio-map span:has(textarea){max-width:100%;padding:6px;background:#e0edea;border-color:#97b2b5}
+.manuscript .folio-map>div:has(textarea){flex-wrap:wrap}
+.manuscript .folio-map span:has(textarea){min-width:min(100%,200px)}
+.manuscript .folio-paper .folio-cap{letter-spacing:.13em}

@@ -104,13 +104,9 @@ export function Strategy(){
  const ratio=linked.length?Math.round(100*closed/linked.length):0;
  const now=linked.filter(t=>t.deadline===dayKey()||(t.completed&&Number.isFinite(Date.parse(t.completed))&&dayKey(new Date(t.completed))===dayKey())).sort((a,b)=>Number(a.status==="Выполнено")-Number(b.status==="Выполнено"));
  return <div className="z-book space-y-5 pb-8">
- <header className="z-sky">
- <div className="z-small">Личная миссия</div>
- <h1>Замысел</h1>
- <p className="z-verse">{s.mission||"Чему я научился сам и чему смогу научить другого?"}</p>
- <PlanEditor/>
- </header>
  <BookView/>
+ <div id="purpose-work" className="space-y-5">
+ <details className="previous-plan"><summary>Личная миссия и мои записи</summary><PlanEditor expanded/></details>
  <div className="z-panels">
  <section><h2>Движение к целям</h2>
  <div className="z-stats">
@@ -121,8 +117,7 @@ export function Strategy(){
  <section><div className="z-row"><h2>Сегодня</h2><Link to="/">В Порядок →</Link></div>
  {now.length===0?<p className="z-empty">Выбери цель ниже и добавь задачу на сегодня. Здесь появится твой первый шаг.</p>:now.map(t=><label key={t.id} className="z-action"><input type="checkbox" checked={t.status==="Выполнено"} onChange={()=>s.completeTask(t.id)}/><span><span>{t.title}</span><small>{gs.find(g=>g.id===t.goalId)?.title}</small></span></label>)}
  </section></div>
- <details className="border-y border-line py-3"><summary className="font-display text-xl text-gold">Мой путь и распределение времени</summary>
- <PlanText/></details>
+
  <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-3xl">От пяти лет до дня</h2><button className={btn} onClick={()=>start(0)}>+ Цель на 5 лет</button></div>
  {step&&<Modal title="Задача на сегодня" onClose={()=>stepSet("")}><p className="text-mist">{gs.find(g=>g.id===step)?.title}</p>
  <form onSubmit={e=>{e.preventDefault();if(!action.trim()||!gs.some(g=>g.id===step))return;s.addTask({title:action.trim(),goalId:step,project:"Входящие",priority:"Средний",deadline:dayKey(),description:""});stepSet("")}}>
@@ -145,7 +140,7 @@ export function Strategy(){
  <button className={btn} disabled={!edit.deadline||!edit.title.trim()} onClick={()=>save(edit)}>Сохранить</button>
  {edit.id&&<button className="ml-3 text-sm text-ember" onClick={()=>{if(gs.some(g=>g.parentId===edit.id)){msg("Сначала перенеси или отсоедини дочерние цели.");return} s.updateGoal(edit.id,{horizon:undefined,parentId:""});set(null)}}>Вынести из иерархии</button>}
  </Modal>}
- </div>
+ </div></div>
 }
 
 function usePlan(){

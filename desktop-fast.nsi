@@ -2,13 +2,13 @@ Unicode true
 !include "MUI2.nsh"
 !include "x64.nsh"
 Name "Порядок"
-OutFile "shipping/Poryadok-2.1.1-Setup.exe"
+OutFile "shipping/Poryadok-2.2.0-Setup.exe"
 RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\Programs\ZamiselPoryadok"
 SetCompressor /SOLID zlib
 !define MUI_ICON "des/orbit.ico"
 !define MUI_UNICON "des/orbit.ico"
-!define MUI_WELCOMEPAGE_TEXT "Версия 2.1.1 для Windows x64.$\r$\n$\r$\nПрограмма установится для текущего пользователя. На рабочем столе появится ярлык.$\r$\n$\r$\nПеред установкой закройте прежнее окно приложения. Данные версии 2.0.0 откроются автоматически. Для перехода с браузерной версии подготовьте JSON."
+!define MUI_WELCOMEPAGE_TEXT "Версия 2.2.0 для Windows x64.$\r$\n$\r$\nПрограмма установится для текущего пользователя. На рабочем столе появится ярлык.$\r$\n$\r$\nПеред установкой закройте прежнее окно приложения. Данные версии 2.0.0 откроются автоматически. Для перехода с браузерной версии подготовьте JSON."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_RUN "$INSTDIR\current\Poryadok.exe"
@@ -16,10 +16,10 @@ SetCompressor /SOLID zlib
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "Russian"
-VIProductVersion "2.1.1.0"
+VIProductVersion "2.2.0.0"
 VIAddVersionKey "ProductName" "Порядок"
 VIAddVersionKey "FileDescription" "Установка Порядок"
-VIAddVersionKey "FileVersion" "2.1.1"
+VIAddVersionKey "FileVersion" "2.2.0"
 VIAddVersionKey "LegalCopyright" "Electron and Chromium licenses included"
 Function .onInit
  ${IfNot} ${RunningX64}
@@ -68,7 +68,7 @@ Section
  CreateShortcut "$SMPROGRAMS\Порядок.lnk" "$INSTDIR\current\Poryadok.exe"
  WriteUninstaller "$INSTDIR\Uninstall.exe"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ZamiselPoryadok" "DisplayName" "Порядок"
- WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ZamiselPoryadok" "DisplayVersion" "2.1.1"
+ WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ZamiselPoryadok" "DisplayVersion" "2.2.0"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ZamiselPoryadok" "DisplayIcon" "$INSTDIR\current\Poryadok.exe"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ZamiselPoryadok" "UninstallString" '"$INSTDIR\Uninstall.exe"'
  IfSilent 0 finish

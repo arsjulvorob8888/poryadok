@@ -23,7 +23,9 @@ app.whenReady().then(()=>{
  {label:'Вид',submenu:[{role:'zoomIn',label:'Увеличить'},{role:'zoomOut',label:'Уменьшить'},{role:'resetZoom',label:'Исходный размер'},{role:'togglefullscreen',label:'На весь экран'}]}
  ]))
  const local=e=>e.sender===win.webContents&&e.senderFrame===win.webContents.mainFrame&&e.senderFrame.url.split('#')[0]===url
- ipcMain.on('initial',e=>{e.returnValue=local(e)?{data:db.load(),fresh:!fs.existsSync(flag),version:app.getVersion()}:null})
+ const localPlan=path.join(__dirname,'personal.docx')
+ const personal=fs.existsSync(localPlan)?fs.readFileSync(localPlan).toString('base64'):null
+ ipcMain.on('initial',e=>{e.returnValue=local(e)?{personal,data:db.load(),fresh:!fs.existsSync(flag),version:app.getVersion()}:null})
  ipcMain.on('save',(e,raw)=>{if(!local(e)||restoring){e.returnValue=false;return;}try{db.save(JSON.parse(raw));e.returnValue=true}catch(ex){e.returnValue=false;dialog.showErrorBox('Не удалось сохранить изменения',ex.message)}})
  ipcMain.handle('action',(e,k)=>local(e)?action(k):'')
  const confirm=async(message,detail,yes)=>(await dialog.showMessageBox(win,{type:'question',buttons:[yes,'Отмена'],defaultId:1,cancelId:1,message,detail})).response===0
