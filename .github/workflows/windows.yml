@@ -2,7 +2,7 @@ name: Windows
 on:
   workflow_dispatch:
   push:
-    tags: ['poryadok-v*']
+    branches: ['release/windows-2.0.4']
 permissions:
   contents: read
 jobs:
@@ -38,7 +38,7 @@ jobs:
           compression-level: 0
   publish:
     needs: build
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/poryadok-v')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/release/windows-2.0.4'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -47,9 +47,29 @@ jobs:
         with:
           name: Poryadok
       - run: |
-          version="${GITHUB_REF_NAME#poryadok-v}"
+          version="2.0.4"
           file="Poryadok-$version-Setup.exe"
           jq -n --arg version "$version" --arg sha256 "$(sha256sum "$file" | cut -d' ' -f1)" --argjson size "$(stat -c %s "$file")" '{version:$version,sha256:$sha256,size:$size}' > poryadok.json
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes "$file" poryadok.json
+          gh release create poryadok-v2.0.4 --repo "$GITHUB_REPOSITORY" --target 0d3f2fb50430fce2cd182068de3fdf12ee7b4b0a --title "Порядок 2.0.4" --notes "Проверка и загрузка через страницу релизов без обращения к API GitHub. Windows x64. Установщик без цифровой подписи." "$file" poryadok.json
         env:
           GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node <<'JS'
+          const {webCheck,download}=require('./des/app/update.cjs')
+          ;(async()=>{
+            const send=async(url,opts)=>{
+              if(!url.startsWith('https://github.com/')) throw Error("Unexpected host")
+              const response=await fetch(url,opts)
+              console.log(url,response.status,response.url.split('?')[0].slice(0,90))
+              return response
+            }
+            const info=await webCheck('2.0.3',send)
+            if(info?.v!=='2.0.4')throw Error("Wrong version")
+            await download(info,'.',send)
+            if(await webCheck('2.0.4',send))throw Error('Already current')
+            console.log('Web download verified',info)
+          })()
+          JS
