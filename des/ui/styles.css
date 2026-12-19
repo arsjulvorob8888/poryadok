@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --color-ink: #12110e;
+  --color-panel: #1c1a16;
+  --color-panel-2: #26231d;
+  --color-line: #3a342c;
+  --color-cream: #f4efe6;
+  --color-mist: #a39888;
+  --color-gold: #e8a317;
+  --color-gold-2: #f6d27a;
+  --color-ember: #ef5d32;
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:not(:disabled) {
+    transition: scale 150ms ease-out;
+  }
+
+  button:not(:disabled):active {
+    scale: 0.96;
+  }
+
+  html,
+  body {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+
+  :root {
+    /* Measured phone bar is 71px; 4.5rem covers it. Clearance is extra room above the bar. */
+    --mobile-nav-height: 4.5rem;
+    --mobile-nav-clearance: 1rem;
+  }
+
+  .app-scroll-pad {
+    padding-bottom: calc(var(--mobile-nav-height) + var(--mobile-nav-clearance) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-nav {
+    box-sizing: border-box;
+    min-height: var(--mobile-nav-height);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (min-width: 768px) {
+    .app-scroll-pad {
+      padding-bottom: 3rem;
+    }
+  }
+
+  input[type="date"],
+  input[type="time"] {
+    color-scheme: dark;
+    min-height: 52px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    width: 42px;
+    height: 42px;
+    padding: 6px;
+    margin-left: 8px;
+    cursor: pointer;
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -36px) scale(1);
+  }
+}
+
+@keyframes live {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(232 163 23 / 45%);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgb(232 163 23 / 0%);
+  }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):active {
+    scale: 1;
+  }
+}
+
+/* Kremlin rows only. The stripe and wash sit on the dark panel; cream text stays put. */
+.kremlin-source {
+  border-left-width: 4px;
+  border-left-color: #e11d2e !important;
+  background-color: rgba(225, 29, 46, 0.14) !important;
+}
+
+.kremlin-badge {
+  background-color: #9f1239;
+  color: #fff7f7;
+}
+
+.kremlin-project {
+  color: #fecdd3;
+}
+
+.kremlin-action-block {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.kremlin-action {
+  background-color: #e11d2e;
+  color: #fff7f7;
+  cursor: pointer;
+}
+
+.kremlin-action-url,
+.kremlin-action-hint {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+main:has(.z-book){max-width:1270px}
+main:has(.z-book)>.mb-4:first-child{display:none}
+.z-book {overflow-wrap:anywhere;color:#223e36;--color-mist:#586b63;--color-panel:#fffcf5;--color-line:#dedbcd;--color-gold:#2a6051;--color-ink:#fffdf6;--color-cream:#233f38;--color-panel-2:#f1eee4;--color-ember:#9b422a}
+.z-book h1,.z-book h2,.z-book h3,.z-verse,.z-ring,.z-book summary {font-family:Georgia,"Times New Roman",serif;font-weight:400}
+.z-sky {padding:clamp(24px,3.4vw,52px);min-height:300px;}
+.z-sky h1 {font-size:clamp(54px,6vw,86px);line-height:1.2;letter-spacing:-.033em}
+.z-verse {white-space:pre-line;font-size:clamp(17px,1.45vw,21px);line-height:1.44;max-width:52%;margin-top:12px;text-wrap:pretty;color:#342e23}
+.z-small {letter-spacing:.22em;text-transform:uppercase;font-size:11px;font-weight:700;color:#765126}
+.z-panels {display:grid;grid-template-columns:1fr 1.2fr;gap:18px}
+.z-panels section,.z-book article,.z-book details {padding:22px 24px;border:1px solid #e2dece;border-radius:18px;background:#fffdf8;box-shadow:0 4px 14px #49351d06}
+.z-panels section {min-width:0;max-height:277px;overflow:auto}
+.z-panels h2 {font-size:25px;line-height:1.2}
+.z-stats,.z-row,.z-action,.z-legend>div {display:flex;align-items:center;gap:14px;justify-content:space-between}
+.z-stats{margin-top:18px;gap:7%}
+.z-ring {width:clamp(88px,9vw,115px);aspect-ratio:1;flex:none;padding:9px;border-radius:100%;display:grid}
+.z-ring>div {border-radius:100%;background:#fffdf8;display:grid;place-items:center;font-size:26px}
+.z-legend {flex:1;font-size:13px}
+.z-legend>div {padding:6px 0;border-bottom:1px solid #e7e3d9}
+.z-legend a,.z-row a {display:inline-block;font-weight:600;color:#366e60;font-size:13px}
+.z-legend a{margin-top:10px}
+.z-action {margin-top:12px;justify-content:start;border-top:1px solid #dfded4;padding-top:10px;font-size:15px;cursor:pointer}
+.z-action small {display:block;color:#667269;margin-top:3px}
+.z-action input:checked+span>span {color:#64776a;text-decoration:line-through}
+.z-book input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:#386e62}
+.z-empty {margin-top:18px;line-height:1.6;color:#526159;font-size:15px}
+.z-book details {padding:14px 22px;background:#ecebe0}
+.z-book summary {font-size:20px;cursor:pointer}
+.z-level {padding-left:16px;border-left:1px solid #bca77e;margin-left:18px}
+.z-book article h3 {font-size:23px;line-height:1.25}
+.z-book .z-goal {border-left:4px solid #3b6a5d}
+.z-book .z-h1 {border-left-color:#8b9d79}
+.z-book .z-h2 {border-left-color:#d6ae69}
+.z-book .z-h3 {border-left-color:#b97a5a}
+.z-book .z-h4 {border-left-color:#657b95}
+.z-book button:hover,.z-book a:hover {text-decoration:underline;text-underline-offset:4px}
+.z-book :focus-visible {outline:2px solid #a56835;outline-offset:2px}
+.z-book input[type=date]{color-scheme:light}
+.z-book :has(>[role=dialog]){background:#15261fd1}
+@media(max-width:900px){
+.z-panels {grid-template-columns:1fr}
+.z-stats{justify-content:flex-start}
+.z-sky {background-position:65% center}
+.z-verse {max-width:56%}
+}
+@media(max-width:640px){
+.z-verse{max-width:100%;margin-top:6px}
+.z-book article,.z-panels section {padding:17px}
+.z-level {padding-left:0;margin-left:0;border:0}
+.z-book article h3{font-size:20px}
+.z-panels h2{font-size:23px}
+.z-legend{font-size:12px}
+.z-book details{padding:12px 15px}
+.z-book summary{font-size:18px}
+}
+.z-book{color:var(--color-cream);--ring:var(--color-gold);--track:var(--color-line)}
+.z-book :is(.z-verse,.z-legend a,.z-row a,.z-action small,.z-empty,.z-action input:checked+span>span){color:inherit}
+.z-book :is(.z-legend a,.z-row a,.z-small){color:var(--color-gold)}
+.z-book :is(.z-panels section,article,details,.z-action,.z-legend>div,.z-level){border-color:var(--color-line);box-shadow:none}
+.z-book :is(details,article,.z-panels section,.z-ring>div){background:var(--color-panel)}
+.z-book input[type=checkbox]{accent-color:var(--color-gold)}
+.z-book .z-action small{opacity:.75}
+.z-book .z-action input:checked+span>span{opacity:.65}
+.z-book .z-legend>div b{font-size:16px}
+html:has(.z-book),body:has(.z-book),.min-h-screen.bg-ink:has(.z-book),.z-book{
+ --color-cream:#f2e8d6;--color-gold:#e6bf86;--color-line:#383b46;--color-panel:#101622;--color-panel-2:#1d2432;--color-mist:#adb9ce;--color-ink:#070b14;background:#070b14;color:#eee5d6}
+body:has(.z-book) aside {background:#0d1320;--color-ink:#131826}
+.z-book .z-sky {background:linear-gradient(90deg,#02060e90,transparent 68%),url("./orbit.png") 77% center/cover;min-height:clamp(325px,32vw,425px);border-radius:2px;border-block:1px solid #615036;display:flex;flex-direction:column;justify-content:center}
+.z-book h1{font-size:clamp(39px,5.7vw,82px);letter-spacing:.1em;text-transform:uppercase;margin:14px 0}
+.z-book .z-verse{font-style:italic;max-width:49%;text-shadow:0 2px 6px #000}
+.z-book .z-small:before{content:'✦　'}
+.z-book :is(article,details,.z-panels section){border-radius:5px}
+.z-book .z-ring {padding:3px;outline:1px solid #826a48;outline-offset:6px;margin:8px}
+.z-book .z-panels h2:before{content:'✧　';color:#dfb577;font-size:19px}
+.z-book input[type=date]{color-scheme:dark}
+@media(max-width:920px){
+.z-book .z-sky{background-position:80% center}
+}
+@media(max-width:680px){
+.z-book .z-sky{background:linear-gradient(#02060e 0%,#02060e calc(100% - 176px),transparent calc(100% - 128px)),url('./orbit.png') right bottom/auto 186px no-repeat,#02060e;padding:22px 14px 170px}
+.z-book .z-verse{max-width:none;margin:0}
+.z-book h1{font-size:clamp(27px,9vw,45px)}
+}
+:root {
+ --color-cream:#f3eee5;--color-gold:#e9c38b;--color-gold-2:#f6d7a4;--color-line:#333d50;
+ --color-panel:#101825;--color-panel-2:#1b2638;--color-mist:#aebbd0;--color-ink:#070c16;--color-ember:#ff8b67;
+}
+.orbit-head {min-height:123px;padding:24px 4%;border:1px solid #494336;border-radius:16px;
+ background:linear-gradient(90deg,#030710 6%,#030710e8 38%,transparent 80%),url('./orbit.png') right 47%/auto 175% no-repeat,#030710}
+.orbit-head .font-display{font-size:32px;letter-spacing:.04em}
+.orbit-head .text-xs{margin-top:5px}
+aside nav a:hover:not(.bg-gold),.mobile-nav a:hover:not(.bg-gold){background:#1e2839;color:#ffe2b7}
+aside nav .bg-gold,.mobile-nav .bg-gold {background:linear-gradient(125deg,#f8dfaf,#d5a967);box-shadow:0 2px 19px #ecba7026}
+.orbit-tools{margin-top:25px;align-self:start}
+.orbit-edit{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border:1px solid #c69e68;border-radius:30px;color:#ffe3b5;font-size:14px;background:#121721}
+.orbit-edit:before{content:'✎';font-size:19px;line-height:1}
+.orbit-edit:hover{background:#292431}
+.orbit-plan{overflow-wrap:anywhere;border-top-color:#90764e}
+.orbit-tools a{background:#060a12b8;border-radius:8px;padding:5px}
+[role=dialog]:has(.orbit-form){max-width:680px}
+.orbit-form textarea{font-size:16px;line-height:1.55;resize:vertical}
+.orbit-form button:disabled{opacity:.55}
+@media(max-width:680px){
+.orbit-head{min-height:102px;padding:16px 12px;background-size:auto,auto 135%;background-position:center,130% center}
+.orbit-head .font-display{font-size:24px}
+.orbit-head .text-xs{max-width:135px}
+.orbit-tools{margin-top:15px}
+.orbit-tools>div:first-child{gap:7px}
+}
+.z-book :has(>[role=dialog]){background:#030611d9}
+[role=dialog]>div:first-child>button{flex-shrink:0;white-space:nowrap}
+@media(max-width:500px){[role=dialog]:has(.orbit-form) h2{font-size:20px;line-height:1.2}}
+@media(max-width:680px){.orbit-head .font-display{display:block;max-width:145px;font-size:19px;line-height:1.15}}

@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "@electron/asar": "^4.3.4",
+    "@sparticuz/chromium": "^158.0.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "@tanstack/react-router": "^1.171.0",
+    "clsx": "^2.1.1",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-is": "^19.3.1",
+    "recharts": "^2.15.4",
+    "resedit": "^3.1.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "zustand": "^5.1.0"
+  },
+  "name": "poryadok-desktop",
+  "private": true
+}

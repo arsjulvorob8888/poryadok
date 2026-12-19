@@ -1,0 +1,51 @@
+name: Windows
+on:
+  workflow_dispatch:
+  push:
+    tags: ['poryadok-v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y nsis
+          npm ci --legacy-peer-deps --ignore-scripts
+          node des/check.cjs
+          (cd des && bash build.sh)
+          curl -fL --retry 3 https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip -o electron.zip
+          echo '995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3  electron.zip' | sha256sum -c -
+          unzip -q electron.zip -d win
+          mkdir -p shipping
+          node des/brand.mjs
+          node_modules/.bin/asar pack des/app win/resources/app.asar
+          makensis desktop-fast.nsi
+          version=$(node -p "require('./des/app/package.json').version")
+          test -s "shipping/Poryadok-$version-Setup.exe"
+          if [[ $GITHUB_REF_TYPE == tag ]]; then test "$GITHUB_REF_NAME" = "poryadok-v$version"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Poryadok
+          path: shipping/*.exe
+          compression-level: 0
+  publish:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/poryadok-v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Poryadok
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes ./*.exe
+        env:
+          GH_TOKEN: ${{ github.token }}
