@@ -217,6 +217,7 @@ function shift(key: string, delta: number) {
 
 type State = {
   strategyText?: string;
+  strategyBook?: string;
   mission: string;
   xp: number;
   sound: boolean;

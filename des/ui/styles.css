@@ -264,3 +264,43 @@ aside nav .bg-gold,.mobile-nav .bg-gold {background:linear-gradient(125deg,#f8df
 [role=dialog]>div:first-child>button{flex-shrink:0;white-space:nowrap}
 @media(max-width:500px){[role=dialog]:has(.orbit-form) h2{font-size:20px;line-height:1.2}}
 @media(max-width:680px){.orbit-head .font-display{display:block;max-width:145px;font-size:19px;line-height:1.15}}
+.folio,.folio-intro{--amber:#efd09a;--edge:#343943;scroll-margin:20px}
+.folio-intro,.folio-tools,.folio-paper footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.folio-intro{background:linear-gradient(115deg,#161e2d,#0c111a);border:1px solid var(--edge);padding:22px 28px}
+.folio-intro strong{font:26px Georgia,serif;color:var(--amber)}
+.folio-intro p{font-size:14px;color:#bac4d3;margin-top:6px;max-width:58ch}
+.folio-btn,.folio-paper td button{border:1px solid #997953;border-radius:24px;padding:8px 15px;color:var(--amber);font:500 14px/1.4 system-ui}
+.folio button:hover,.folio-intro button:hover{color:#fff3ce;background:#272738}
+.folio nav{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#323743;border:1px solid #323743}
+.folio nav button{display:flex;align-items:center;text-align:left;gap:10px;padding:16px 14px;background:#0e1522;color:#c3ccdd;font-size:14px}
+.folio nav span,.folio-cap,.folio-tools{font:12px/1.6 system-ui;letter-spacing:.09em;color:#ddb77e}
+.folio nav [aria-current]{color:#ffdeb1;background:#27232a;box-shadow:inset 0 -2px #ecbf80}
+.folio-paper{background:radial-gradient(ellipse at top right,#18233880,transparent 500px),#0d131f;padding:clamp(18px,4vw,56px);border:1px solid #323743;border-top:0}
+.folio-tools{padding:14px 0}
+.folio-tools span:first-child{margin-right:auto}
+.folio-paper .folio-cap{margin:22px 0 10px}
+.folio-paper h2{font:clamp(27px,3.1vw,43px)/1.18 Georgia,serif;color:#fff2df;max-width:34ch;margin:14px 0 28px}
+.folio-paper h3{font:clamp(22px,2.1vw,30px)/1.3 Georgia,serif;color:var(--amber);margin:32px 0 13px}
+.folio-paper p,.folio-paper blockquote,.folio-paper td{white-space:pre-wrap}
+.folio-paper p{font-size:17px;line-height:1.78;color:#d5dce7;margin:14px 0;max-width:78ch}
+.folio-paper blockquote{font:italic 21px/1.65 Georgia,serif;padding:15px 23px;border-left:2px solid #c79e62;background:linear-gradient(90deg,#ad89551a,transparent);margin:26px 0;color:#f3dbb6}
+.folio-scroll{overflow:auto;margin:25px 0}
+.folio-paper table{width:100%;min-width:490px;text-align:left;border-collapse:collapse;font-size:15px;line-height:1.6}
+.folio-paper :is(th,td){padding:16px;vertical-align:top;border-bottom:1px solid var(--edge)}
+.folio-paper th{background:#1a2333;color:#efcd96;font-weight:500}
+.folio-paper td:first-child{color:var(--amber);width:26%}
+.folio-paper td{color:#d4dbe7}
+.folio-paper tr:nth-child(even){background:#ffffff03}
+.folio-paper td button,.folio-paper td small{display:block;margin-top:10px;white-space:nowrap;font-size:13px}
+.folio-paper footer{margin-top:38px;border-top:1px solid var(--edge);padding-top:22px;color:var(--amber)}
+.folio-paper footer button:last-child{margin-left:auto}
+.folio-map>div{display:flex;justify-content:center;gap:10px;position:relative}
+.folio-map>div:not(:last-child){padding-bottom:23px}
+.folio-map>div:not(:last-child):after{content:'↓';position:absolute;bottom:0;line-height:23px;color:#dfba7d}
+.folio-map span{border:1px solid #465367;padding:12px 17px;border-radius:9px;text-align:center;background:#152234;font-size:15px;max-width:100%}
+.folio-map>div:is(:nth-child(3),:last-child) span{color:#ffe3b4;border-color:#ad8c5b;background:#29232a;font:21px Georgia,serif}
+.folio-input{display:block;min-height:48px;resize:vertical;width:100%;padding:10px;border:1px solid #515769;border-radius:6px;background:#080e18;font:16px/1.5 system-ui;letter-spacing:normal;color:#faf0da}
+.folio-bar{width:110px;height:4px;background:#354153;margin-top:10px}
+.folio-bar div{height:100%;background:#e8bf80}
+.folio-question:before{content:'✧';margin-right:14px;color:#e7bf80}
+@media(max-width:960px){.folio nav{grid-template-columns:repeat(2,1fr)}.folio-map>div{flex-wrap:wrap}.folio nav button{padding:10px;font-size:13px}}

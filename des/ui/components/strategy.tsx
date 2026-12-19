@@ -1,3 +1,4 @@
+import {BookView} from "./book";
 import {useState} from "react";
 import {usePlanner,type Goal,type Task} from "@/lib/store";
 import {dayKey,addDays} from "@/lib/dates";
@@ -109,6 +110,7 @@ export function Strategy(){
  <p className="z-verse">{s.mission||"Чему я научился сам и чему смогу научить другого?"}</p>
  <PlanEditor/>
  </header>
+ <BookView/>
  <div className="z-panels">
  <section><h2>Движение к целям</h2>
  <div className="z-stats">

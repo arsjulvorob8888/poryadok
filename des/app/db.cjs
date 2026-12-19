@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),{DatabaseSync}=require('node:sqlite'),{randomUUID}=require('node:crypto')
 const lists='projects boards labels timeCats scoreOff routine tasks spans goals contacts personNotes ideas books habits'.split(' ')
-const fields=[...lists,'strategyText','mission','xp','sound','catProject','routineDone','scores','pomo']
+const fields=[...lists,'strategyBook','strategyText','mission','xp','sound','catProject','routineDone','scores','pomo']
 function validate(d){
  if(!d||!Array.isArray(d.tasks)||!Array.isArray(d.goals)||!Array.isArray(d.routine))throw Error('Нужен файл из кабинета программы «Порядок».')
  const out={}
@@ -10,7 +10,7 @@ function validate(d){
   if(lists.includes(k)){
    const strings=['projects','timeCats','scoreOff'].includes(k)
    if(!Array.isArray(v)||v.some(x=>strings?typeof x!=='string':!x||typeof x!=='object'||Array.isArray(x)))throw Error('Повреждён раздел '+k)
-  }else if(['strategyText','mission'].includes(k)?typeof v!=='string':k==='sound'?typeof v!=='boolean':k==='xp'?!Number.isFinite(v):!v||typeof v!=='object'||Array.isArray(v))throw Error('Неверные данные '+k)
+  }else if(['strategyText','mission','strategyBook'].includes(k)?typeof v!=='string':k==='sound'?typeof v!=='boolean':k==='xp'?!Number.isFinite(v):!v||typeof v!=='object'||Array.isArray(v))throw Error('Неверные данные '+k)
   out[k]=v
  }
  for(const k of ['tasks','goals'])if(out[k].some(x=>typeof x.id!=='string'||typeof x.title!=='string'))throw Error('Проверь записи '+k)
