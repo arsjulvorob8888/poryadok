@@ -7,7 +7,7 @@ function newer(a,b){
  return false
 }
 async function check(version,get=fetch){
- const api=async u=>{let r=await get(base+u,{headers:{Accept:'application/vnd.github+json','User-Agent':'Poryadok-Desktop'},redirect:'error',signal:AbortSignal.timeout(15000)})
+ const api=async u=>{let r=await get(base+u,{headers:{Accept:'application/vnd.github+json','User-Agent':'Poryadok-Desktop'},redirect:'error',signal:AbortSignal.timeout(25000)})
  if(!r.ok)throw Error('Источник обновлений пока недоступен. Код '+r.status);return r.json()}
  const repo=await api('')
  if(repo.id!==1425408544||repo.owner?.id!==324925813)throw Error('Не удалось подтвердить источник обновлений.')
@@ -35,3 +35,39 @@ async function download(info,dir,get=fetch){
  return file}catch(e){fs.rmSync(file,{force:true});throw e}
 }
 module.exports={check,download,newer}
+
+// Use Chromium's system proxy and trust store first. Only retry transport failures.
+function codeOf(error){
+ const cause=error.cause||error
+ return cause.errors?.[0]?.code||cause.code||error.message?.match(/ERR_[A-Z_]+/)?.[0]||error.name||'NETWORK'
+}
+function transport(system,secondary=fetch){
+ return async(url,options)=>{
+  const codes=[]
+  for(const send of [system,secondary]){
+   try{
+    const response=await send(url,{...options,credentials:'omit',cache:'no-store'})
+    if(!response.ok){
+     const status=response.status
+     const limit=status===429||(status===403&&response.headers?.get('x-ratelimit-remaining')==='0')
+     const message=limit?'Исчерпан лимит GitHub. Повтори проверку позже.':'GitHub отклонил запрос.'
+     throw Object.assign(new Error(message+' HTTP '+status),{http:true})
+    }
+    return response
+   }catch(e){
+    if(e.http)throw e
+    const code=String(codeOf(e))
+    codes.push(code)
+    if(/CERT|TLS|SSL|PROXY|TUNNEL/.test(code))break
+   }
+  }
+  const detail=[...new Set(codes)].join(', ')
+  const hint=/CERT|TLS|SSL/.test(detail)?'Не удалось проверить защищённое соединение. Проверь дату и время Windows.':
+   /PROXY|TUNNEL/.test(detail)?'Проверь настройки прокси Windows.':
+   /ENOTFOUND|NAME_NOT_RESOLVED|EAI_AGAIN/.test(detail)?'Не удалось найти адрес GitHub. Проверь DNS.':
+   /TIME|Timeout/.test(detail)?'GitHub не ответил вовремя. Повтори попытку позже.':
+   'Не удалось подключиться к GitHub.'
+  throw Error(hint+' '+new URL(url).hostname+' ('+detail+').')
+ }
+}
+module.exports.transport=transport

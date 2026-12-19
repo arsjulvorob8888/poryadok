@@ -15,6 +15,13 @@ async function run(){
  const body=Buffer.from('test-only'),digest='sha256:'+crypto.createHash('sha256').update(body).digest('hex')
  const release={tag_name:'poryadok-v2.0.3',assets:[{name:'Poryadok-2.0.3-Setup.exe',id:10,digest,size:body.length}]}
  const fake=async u=>({ok:true,json:async()=>u.includes('/releases?')?[release]:{id:1425408544,owner:{id:324925813}}})
+ const {transport}=require("./app/update.cjs")
+ const fail=async()=>{throw new TypeError("fetch failed",{cause:{code:"ENOTFOUND"}})}
+ const testUrl="https://api.github.com/"
+ assert.equal((await check("2.0.2",transport(fail,fake))).v,"2.0.3")
+ await assert.rejects(transport(fail,fail)(testUrl,{}),/DNS.*ENOTFOUND/)
+ await assert.rejects(transport(async()=>new Response("",{status:429}),fake)(testUrl,{}),/лимит.*429/)
+ await assert.rejects(transport(async()=>{throw Error("net::ERR_CERT_INVALID")},fake)(testUrl,{}),/ERR_CERT_INVALID/)
  const info=await check('2.0.2',fake)
  assert.equal(info.v,'2.0.3');assert.equal(await check('2.0.3',fake),undefined)
  const mock=b=>async()=>({ok:true,url:'https://test.invalid/',body:new Response(b).body})

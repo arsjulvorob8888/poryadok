@@ -32,6 +32,7 @@ app.whenReady().then(()=>{
   lock=true
   try{
    if(k==='dismiss'){fs.writeFileSync(flag,'1');return ''}
+   if(k==='releases')return shell.openExternal('https://github.com/arsjulvorob8888/poryadok/releases/latest')
    if(k==='folder')return shell.openPath(dir)
    if(k==='backup'){if(!db.load())return 'База пока пуста.';db.backup('manual');return 'Копия сохранена в папке данных → backups.'}
    if(k==='export'){
@@ -50,11 +51,12 @@ app.whenReady().then(()=>{
     db.backup('before-import');db.save(data);fs.writeFileSync(flag,'1');restoring=true;win.webContents.once('did-finish-load',()=>{restoring=false});win.reload();return ''
    }
    if(k==='update'){
-    const info=await updates.check(app.getVersion())
-    if(!info)return 'Нет опубликованных обновлений для этой версии.'
+    const get=updates.transport((url,opts)=>session.defaultSession.fetch(url,opts))
+    const info=await updates.check(app.getVersion(),get)
+    if(!info)return 'Проверка завершена. Установлена последняя версия.'
     if(!await confirm('Доступна версия '+info.v,'Скачать с GitHub ('+Math.ceil(info.size/1048576)+' МБ), сохранить копию и перезапустить программу?','Обновить'))return ''
     const dest=fs.mkdtempSync(path.join(app.getPath('temp'),'Poryadok-'))
-    const exe=await updates.download(info,dest)
+    const exe=await updates.download(info,dest,get)
     db.backup('before-update')
     const child=spawn(exe,['/S','/UPDATE'],{detached:true,stdio:'ignore',windowsHide:true})
     await new Promise((ok,fail)=>{child.once('spawn',ok);child.once('error',fail)})

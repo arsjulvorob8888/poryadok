@@ -13,5 +13,6 @@ export function Updates(){
  <h2 className="font-display text-2xl">Версия {window.orbit.version}</h2>
  <p className="text-sm text-mist">Проверить обновления в arsjulvorob8888/poryadok на GitHub. Перед установкой появится запрос на перезапуск.</p>
  <button className="rounded-full bg-gold px-6 py-3 font-bold text-ink" disabled={busy} onClick={async()=>{wait(true);set('');try{set(await window.orbit.action('update'))}finally{wait(false)}}}>{busy?'Проверка и загрузка…':'Обновить'}</button>
+ <button className={b+" ml-2"} disabled={busy} onClick={()=>window.orbit.action("releases")}>Открыть релизы в браузере</button>
  {msg&&<p role="status" className="text-gold">{msg}</p>}</section>
 }
