@@ -47,7 +47,7 @@ jobs:
         run: |
           curl -fL --retry 3 https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip -o electron.zip
           echo '995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3  electron.zip' | sha256sum -c -
-          unzip -q electron.zip -d win
+          powershell.exe -NoProfile -Command "Expand-Archive -Path electron.zip -DestinationPath win"
           ./win/electron.exe des/check-electron.cjs
   publish:
     needs: [build,electron]
