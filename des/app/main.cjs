@@ -51,7 +51,7 @@ app.whenReady().then(()=>{
     db.backup('before-import');db.save(data);fs.writeFileSync(flag,'1');restoring=true;win.webContents.once('did-finish-load',()=>{restoring=false});win.reload();return ''
    }
    if(k==='update'){
-    const get=updates.transport((url,opts)=>session.defaultSession.fetch(url,opts))
+    const get=updates.transport(updates.electronGet)
     const info=await updates.check(app.getVersion(),get)
     if(!info)return 'Проверка завершена. Установлена последняя версия.'
     if(!await confirm('Доступна версия '+info.v,'Скачать с GitHub ('+Math.ceil(info.size/1048576)+' МБ), сохранить копию и перезапустить программу?','Обновить'))return ''

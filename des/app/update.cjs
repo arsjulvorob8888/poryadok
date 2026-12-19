@@ -89,6 +89,7 @@ async function webCheck(version,get){
  return {web:true,v,name:'Poryadok-'+v+'-Setup.exe',hash,size}
 }
 async function check(version,get=fetch){
+ try{return await directCheck(version,get)}catch{/* Older releases can lack the manifest. */}
  try{return await webCheck(version,get)}
  catch(first){
   try{return await apiCheck(version,get)}
@@ -96,3 +97,47 @@ async function check(version,get=fetch){
  }
 }
 module.exports.webCheck=webCheck
+
+// Electron session.fetch returns a Response with an empty URL even after a redirect.
+function electronGet(url,opts={}){
+ return new Promise((resolve,reject)=>{
+  const request=require('electron').net.request({url,redirect:'manual',credentials:'omit'})
+  let current=url,hops=0
+  for(const [key,value] of Object.entries(opts.headers||{}))request.setHeader(key,value)
+  request.setHeader('Cache-Control','no-cache')
+  const stop=()=>{reject(opts.signal.reason);request.abort()}
+  if(opts.signal?.aborted)return stop()
+  opts.signal?.addEventListener('abort',stop,{once:true})
+  request.on('close',()=>opts.signal?.removeEventListener('abort',stop))
+  request.on('error',reject)
+  request.on('redirect',(_status,_method,next)=>{
+   const target=new URL(next,current)
+   if(opts.redirect==='error'||++hops>6||target.protocol!=='https:'||!['github.com','release-assets.githubusercontent.com','objects.githubusercontent.com'].includes(target.hostname)){
+    reject(Error('Недопустимое перенаправление GitHub'));request.abort();return
+   }
+   current=target.href
+   request.followRedirect()
+  })
+  request.on('response',incoming=>{
+   const status=incoming.statusCode
+   const response=new Response([204,205,304].includes(status)?null:Readable.toWeb(incoming),{status,headers:incoming.headers})
+   Object.defineProperty(response,'url',{value:current})
+   resolve(response)
+  })
+  request.end()
+ })
+}
+module.exports.electronGet=electronGet
+
+async function directCheck(version,get){
+ const response=await get(web+'/latest/download/poryadok.json',{signal:AbortSignal.timeout(18000)})
+ const dest=new URL(response.url)
+ if(!response.ok||dest.origin!=='https://release-assets.githubusercontent.com'||!dest.pathname.startsWith('/github-production-release-asset/1425408544/'))throw Error('Неизвестный источник файла версии.')
+ const {version:v,sha256:hash,size}=await response.json()
+ if(typeof v!=='string'||!/^\d+\.\d+\.\d+$/.test(v)||typeof hash!=='string'||!/^[a-f0-9]{64}$/.test(hash)||!Number.isSafeInteger(size)||size<1||size>500000000)throw Error('Ошибка файла версии.')
+ if(!newer(v,version))return
+ const info=await webCheck(version,get)
+ if(!info||info.v!==v||info.hash!==hash||info.size!==size)throw Error('Данные выпуска не совпали.')
+ return info
+}
+module.exports.directCheck=directCheck
