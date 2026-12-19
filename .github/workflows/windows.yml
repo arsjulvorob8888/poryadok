@@ -2,7 +2,7 @@ name: Windows
 on:
   workflow_dispatch:
   push:
-    tags: ['poryadok-v*']
+    branches: ['release/windows-2.0.2']
 permissions:
   contents: read
 jobs:
@@ -38,7 +38,7 @@ jobs:
           compression-level: 0
   publish:
     needs: build
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/poryadok-v')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/release/windows-2.0.2'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -46,6 +46,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: Poryadok
-      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes ./*.exe
+      - run: gh release create poryadok-v2.0.2 --repo "$GITHUB_REPOSITORY" --target a6b414e19f2aca7c329eaeb6a69be8613e615772 --title "Порядок 2.0.2" --notes "Windows x64. Обновления теперь поступают из poryadok. Установщик без цифровой подписи. Перед переходом сохраните резервную копию данных." ./Poryadok-2.0.2-Setup.exe
         env:
           GH_TOKEN: ${{ github.token }}
