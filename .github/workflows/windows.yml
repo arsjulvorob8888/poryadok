@@ -46,6 +46,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: Poryadok
-      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes ./*.exe
+      - run: |
+          version="${GITHUB_REF_NAME#poryadok-v}"
+          file="Poryadok-$version-Setup.exe"
+          jq -n --arg version "$version" --arg sha256 "$(sha256sum "$file" | cut -d' ' -f1)" --argjson size "$(stat -c %s "$file")" '{version:$version,sha256:$sha256,size:$size}' > poryadok.json
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes "$file" poryadok.json
         env:
           GH_TOKEN: ${{ github.token }}

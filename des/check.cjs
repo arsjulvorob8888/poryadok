@@ -33,3 +33,23 @@ async function run(){
  fs.rmSync(tmp,{recursive:true})
 }
 run().catch(e=>{console.error(e);process.exit(1)})
+
+async function testWeb(){
+ const {webCheck}=require('./app/update.cjs')
+ const url='https://github.com/arsjulvorob8888/poryadok/releases'
+ let apiCalls=0
+ const meta={version:'2.0.5',size:44,sha256:'a'.repeat(64)}
+ const get=async u=>{
+  if(u.startsWith('https://api.')){apiCalls++;throw Error('HTTP 403')}
+  if(u===url+'/latest')return {ok:true,url:url+'/tag/poryadok-v2.0.5',text:async()=>'<meta name="octolytics-dimension-repository_id" content="1425408544"><meta name="octolytics-dimension-user_id" content="324925813"></head>'}
+  assert.equal(u,url+'/download/poryadok-v2.0.5/poryadok.json')
+  return {ok:true,url:u,json:async()=>meta}
+ }
+ assert.equal(await check('2.0.5',get),undefined)
+ assert.equal((await check('2.0.4',get)).web,true)
+ assert.equal(apiCalls,0)
+ meta.sha256='invalid'
+ await assert.rejects(webCheck('2.0.4',get),/параметры/)
+ console.log('Web check without API OK')
+}
+testWeb().catch(e=>{console.error(e);process.exit(1)})

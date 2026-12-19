@@ -6,7 +6,7 @@ function newer(a,b){
  for(let i=0;i<3;i++)if(v[i]!==w[i])return v[i]>w[i]
  return false
 }
-async function check(version,get=fetch){
+async function apiCheck(version,get=fetch){
  const api=async u=>{let r=await get(base+u,{headers:{Accept:'application/vnd.github+json','User-Agent':'Poryadok-Desktop'},redirect:'error',signal:AbortSignal.timeout(25000)})
  if(!r.ok)throw Error('Источник обновлений пока недоступен. Код '+r.status);return r.json()}
  const repo=await api('')
@@ -25,7 +25,7 @@ async function check(version,get=fetch){
  return best
 }
 async function download(info,dir,get=fetch){
- const r=await get(base+'/releases/assets/'+info.id,{headers:{Accept:'application/octet-stream','User-Agent':'Poryadok-Desktop'},signal:AbortSignal.timeout(300000)})
+ const r=await get(info.web?web+'/download/poryadok-v'+info.v+'/'+info.name:base+'/releases/assets/'+info.id,{headers:{Accept:'application/octet-stream','User-Agent':'Poryadok-Desktop'},signal:AbortSignal.timeout(300000)})
  if(!r.ok||!r.url.startsWith('https://'))throw Error('Загрузка прервана')
  const h=createHash('sha256');let n=0
  const file=path.join(dir,info.name)
@@ -71,3 +71,28 @@ function transport(system,secondary=fetch){
  }
 }
 module.exports.transport=transport
+
+const web='https://github.com/arsjulvorob8888/poryadok/releases'
+async function webCheck(version,get){
+ const page=await get(web+'/latest',{signal:AbortSignal.timeout(18000)})
+ if(!page.ok||!page.url.startsWith(web+'/tag/poryadok-v')) throw Error('Не удалось прочитать страницу релиза.')
+ const v=page.url.slice((web+'/tag/poryadok-v').length)
+ if(!/^\d+\.\d+\.\d+$/.test(v))throw Error('Неизвестный формат версии.')
+ const head=(await page.text()).split('</head>')[0]
+ const id=key=>head.match(new RegExp('<meta\\s+name="octolytics-dimension-'+key+'"\\s+content="(\\d+)"'))?.[1]
+ if(id('repository_id')!=='1425408544'||id('user_id')!=='324925813')throw Error('Не удалось подтвердить владельца релиза.')
+ if(!newer(v,version))return
+ const response=await get(web+'/download/poryadok-v'+v+'/poryadok.json',{signal:AbortSignal.timeout(18000)})
+ if(!response.ok||!response.url.startsWith('https://'))throw Error('Нет сведений об установщике.')
+ const {version:published,sha256:hash,size}=await response.json()
+ if(published!==v||typeof hash!=='string'||!/^[a-f0-9]{64}$/.test(hash)||!Number.isSafeInteger(size)||size<1||size>500000000)throw Error('Неверные параметры установщика.')
+ return {web:true,v,name:'Poryadok-'+v+'-Setup.exe',hash,size}
+}
+async function check(version,get=fetch){
+ try{return await webCheck(version,get)}
+ catch(first){
+  try{return await apiCheck(version,get)}
+  catch(second){throw Error('Страница релиза — '+first.message+' API — '+second.message)}
+ }
+}
+module.exports.webCheck=webCheck
