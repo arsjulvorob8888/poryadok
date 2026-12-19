@@ -2,7 +2,7 @@ name: Windows
 on:
   workflow_dispatch:
   push:
-    tags: ['poryadok-v*']
+    branches: ['release/windows-2.0.3']
 permissions:
   contents: read
 jobs:
@@ -38,7 +38,7 @@ jobs:
           compression-level: 0
   publish:
     needs: build
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/poryadok-v')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/release/windows-2.0.3'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -46,6 +46,19 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: Poryadok
-      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes ./*.exe
+      - run: gh release create poryadok-v2.0.3 --repo "$GITHUB_REPOSITORY" --target a82998e5d945ec8f89b1f912f27564b5068e9aee --title "Порядок 2.0.3" --notes "Проверка обновлений через системные настройки сети, диагностика и ссылка на релизы в Кабинете. Windows x64. Установщик без цифровой подписи." ./Poryadok-2.0.3-Setup.exe
         env:
           GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node <<'JS'
+          const {check,download}=require('./des/app/update.cjs')
+          ;(async()=>{
+            const info=await check('2.0.2')
+            if(info?.v!=='2.0.3')throw Error("Wrong version")
+            await download(info,'.')
+            console.log('Public download verified',info)
+          })()
+          JS
